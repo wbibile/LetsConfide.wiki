@@ -55,9 +55,9 @@ Defined under _data_ in the input YAML file, this section allows admins to input
 ## Encrypted YAML file
 When the LetsConfide parser sees an [input YAML file](#input-yaml-file) it overwrites it with an encrypted YAML file. 
 This file has the following properties:
-* It can be passed LetsConfide parser instead of the original file
-* The "data" section is replaced by the "encryptedData" section 
-* "encryptedData" section cannot be decrypted 
+* It can be passed to the LetsConfide parser instead of the original file
+* The _data_ section is replaced with an _encryptedData_ section 
+* _encryptedData_ section cannot be decrypted 
   * by a user without read-write access to the TPM device 
   * on a different host
   * Using a different TPM 
@@ -106,4 +106,4 @@ encryptedData:
   - AIAAQwAg8yVqxr2zQ4kGAnWbLewA+o7hX4oN35AjYBE=
   - kiHFAfx1
 ```
-As shown above the _data_ section in the [input YAML file](#input-yaml-file) file is replaced by a _encryptedData_ section, which contain the necessary information to securely reconstitute secret information that was originally provided. Details of the various sub-sections in _encryptedData_ will be discussed under LetsConfide architecture.
+As shown above the _data_ section in the [input YAML file](#input-yaml-file) file is replaced by an _encryptedData_ section, which contains the necessary information to securely reconstitute the secret information. Details of the various sub-sections in _encryptedData_ will be discussed under LetsConfide architecture.
