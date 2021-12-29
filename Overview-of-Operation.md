@@ -1,0 +1,2 @@
+A YAML file is used to configure and feed secret information to LetsConfide, this file is constructed by the administrator and fed to the application using LetsConfide.
+LetsConfide loades this information and immediately overwrites the input YAML file with a version that encrypts the secret information.
