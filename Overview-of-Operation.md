@@ -50,7 +50,7 @@ The header value is an integer whose format is as described in the [TPM 2.0 spec
 Selects the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values SHA1 and SHA256.
 
 #### Data section
-Defined under _data_ in the input YAML file, this section allows admins to input secret values keyed by a unique identifiers. 
+Defined under _data_ in the input YAML file, this section allows admins to input secret values keyed by unique identifiers. These identifiers provide binding between the target application that uses secret values and the input YAML file.
 
 ## Encrypted YAML file
 When the LetsConfide parser sees an [input YAML file](#input-yaml-file) it overwrites it with an encrypted YAML file. 
