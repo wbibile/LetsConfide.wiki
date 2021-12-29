@@ -50,6 +50,60 @@ The header value is an integer whose format is as described in the [TPM 2.0 spec
 Selects the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values SHA1 and SHA256.
 
 #### Data section
-Defined under "data" in the input YAML file. Allows admins to input secret values, which are keyed by a unique identifiers. These identifiers must be known to your software and it should use them to select secret values.
+Defined under "data" in the input YAML file, allows admins to input secret values which are keyed by a unique identifiers. These identifiers must be known to your software and it should use them to select secret values.
 
- 
+## Encrypted YAML file
+When the LetsConfide parser sees an [input YAML file](#input-yaml-file) it overwrites it with an encrypted YAML file. 
+This file has the following properties:
+* It can be passed LetsConfide parser instead of the original file
+* The "data" section is replaced by the "encryptedData" section 
+* "encryptedData" section cannot be decrypted 
+  * by a user without read-write access to the TPM device 
+  * on a different host
+  * Using a different TPM 
+  * If the operating system, boot loader or firmware is compromised
+
+```
+headers:
+  primaryKeyType: AES128
+  storageKeyType: AES128
+  ephemeralKeyType: AES128
+  pcrSelection: '65536'
+  pcrHash: SHA256
+encryptedData:
+  seed:
+  - oEYt4C8/TGA1v1hcw/LpbdsHK68zf7nQl/0I8XxKSoE=
+  - Y7UCApDZMJBCMgj0oyCUxr5yoHjnnWQaYK2fFGsmJcs=
+  encryptedKey:
+  - ABDmBRMLKV4mZUnqjJ4M1+U8ACDG1iWO05qzZpiOQks=
+  - tzg19H8l1QFPLO1wguObzRSJd3U=
+  cipherData:
+  - XXv+i1WpRuG4z53KsD09kFZclpEX68edlAeCBzkvXWQ=
+  - QWhvdGIBzIeyA/FCtXAjWDKV8Kfakmf/fi1aFP5nDdI=
+  - LGEeHppm8GfrxYB4kzA0ow4JcYH9Cq8R2Q/B3/FjVEc=
+  - aXo/vw2Ft1BqukDk0GIH4PHzcdbYUK/G0PbXDQDR7vA=
+  - E8wW+Te/FUFAQ+yzRodUx1rDvHUO9HWgv6/D3PgHG7Y=
+  - MSWSSqEMwRcJmEb9PUbml8hMOVzB3ZB1l0s8obNC2wg=
+  - iZoI/tiqnmFWjLqN7fk0jKyhh9eXLkiSe9UWXriN0K8=
+  - lTzxG9vdIT7sbSUYaXN2tYJ5kmtiPn2REkmttaUwdwA=
+  - +aZ3T3vnmORiUeMa1ncI6biDPZREL55ZiC4PWLMemGo=
+  - hAjOtVqlhdPoMS7LyTTvM8hxkn2ZmAIEE34Cpw/FsYI=
+  - D9m3tH596d9ORyxn6WB/EoC6iztJ5dqeKcyJ+Wc6xvE=
+  - YRvvqnwoyu70qUz4cOOaNqyySvOmQv+2d7HC/peMx/s=
+  - bqPi5ha7Ao9L7Xz0O5tsuT9PCxImDLTp74WN6c+9Y+M=
+  - bqiAH7cmzVHUzLY4WHbNfNsJWirw/gsOrMU4KnaqUr8=
+  - tde0lftAoGe/mKs4dXQM9jUTNgQZsjoeEA8F3hzZVgY=
+  - 8DrGxBKdTvB+A3FCCmdeYGUIaSnEepRxKJI5czh0rfo=
+  - SGaXz8jMwA5PGWV/etTzaHJYZrKPkarsoZmH/QuTyRw=
+  - 7KwLHPXE29K9dDj5a5pXwQ==
+  deviceTokens:
+  - AJAAjgAgcD5oE9tmRvpp/FKrT8X/u6/LJ4US++3ZhZw=
+  - m4vt94zbABCDhrG/qv/fyZhvxCH9nNI2xDhSvhfimkE=
+  - fSWHwZ3dZihmE5qAEYZCpi8zXHBbsebn83Zt4Knn1I8=
+  - LvtItSJBpkPiTF9N178Z4wji9rCtzKmsvfK4pWsemoA=
+  - cQ6T9nnCu02IlPoVQzsOKq/KAFIAJQALAAYAMgAgCTw=
+  - 60EYHUeAiGLXlGJo7moXoQ49G3mzI1G8VuS+rO/wAAY=
+  - AIAAQwAg8yVqxr2zQ4kGAnWbLewA+o7hX4oN35AjYBE=
+  - kiHFAfx1
+```
+As shown above the "data" section in the [input YAML file](#input-yaml-file) file is replaced by a "encryptedData" section, which contain the necessary information to securely reconstitute secret information that was originally provided. Detailed of the various sections in this file will be discussed under LetsConfide architecture.
