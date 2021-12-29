@@ -47,7 +47,7 @@ Selects PCR registers, this header supports selecting up to 24 PCR registers sim
 The header value is an integer whose format is as described in the [TPM 2.0 specification ](https://trustedcomputinggroup.org/resource/tpm-library-specification/) see: "(Part 1) architecture" section 17.5: "Selecting Multiple PCR". The default value is 65536 (0x10000) which selects PCR0.
 
 ##### pcrHash
-Selects the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values SHA1 and SHA256.
+Identifies the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values are SHA1 and SHA256.
 
 #### Data section
 Defined under _data_ in the input YAML file, this section allows admins to input secret values keyed by unique identifiers. These identifiers provide binding between the target application that uses secret values and the input YAML file.
