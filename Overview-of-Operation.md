@@ -37,5 +37,11 @@ Defines the type of the primary key that will be generated in the storage hierar
 Defines the type of the storage key that will be derived from the primary key.
 
 ##### ephemeralKeyType:
-Defines the type of the ephemeral key used to encrypt data in-memory. 
-The resultant key will be a primary key in the Null hierarchy of the TPM
+Defines the type of the ephemeral key used to encrypt data in-memory. The resultant key will be a primary key in the Null hierarchy of the TPM.
+
+#### PCR configuration headers
+The two PCR (Platform Configuration Reigster) configuration headers are _pcrSelection_ and _pcrHash_.
+
+##### pcrSelection
+Selects PCR registers, this header supports selecting up to 24 PCR registers simultaneously.
+The header value is an integer whose format is as described in the [TPM 2.0 specification ](https://trustedcomputinggroup.org/resource/tpm-library-specification/) see: "(Part 1) architecture" section 17.5: "Selecting Multiple PCR". The default value is 65536 (0x10000), which selects PCR0 on a specific PCR bank. 
