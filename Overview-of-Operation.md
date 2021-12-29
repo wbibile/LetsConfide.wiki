@@ -106,4 +106,4 @@ encryptedData:
   - AIAAQwAg8yVqxr2zQ4kGAnWbLewA+o7hX4oN35AjYBE=
   - kiHFAfx1
 ```
-As shown above the "data" section in the [input YAML file](#input-yaml-file) file is replaced by a "encryptedData" section, which contain the necessary information to securely reconstitute secret information that was originally provided. Detailed of the various sections in this file will be discussed under LetsConfide architecture.
+As shown above the _data_ section in the [input YAML file](#input-yaml-file) file is replaced by a _encryptedData_ section, which contain the necessary information to securely reconstitute secret information that was originally provided. Details of the various sub-sections in _encryptedData_ will be discussed under LetsConfide architecture.
