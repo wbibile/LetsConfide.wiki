@@ -1,0 +1,3 @@
+# Introduction
+Lets confode helps secure secret information used by a Java application, by leveraging the system's TPM 2.0 (Trusted Platform Module) module.  
+With LetsConfide the last two links in the chain of keys used to encrypt secret information is managed by the system TPM, additionally a hardware based root of trust is established to authenticate one of these keys. Establishment of a root of trust ensures that the TPM managed key is not released if the system is compromised. 
