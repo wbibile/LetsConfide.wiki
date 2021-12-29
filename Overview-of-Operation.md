@@ -45,3 +45,11 @@ The two PCR (Platform Configuration Reigster) configuration headers are _pcrSele
 ##### pcrSelection
 Selects PCR registers, this header supports selecting up to 24 PCR registers simultaneously.
 The header value is an integer whose format is as described in the [TPM 2.0 specification ](https://trustedcomputinggroup.org/resource/tpm-library-specification/) see: "(Part 1) architecture" section 17.5: "Selecting Multiple PCR". The default value is 65536 (0x10000), which selects PCR0 on a specific PCR bank. 
+
+##### pcrHash
+Selects the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values SHA1 and SHA256.
+
+#### Data section
+Defined under "data" in the input YAML file. Allows admins to input secret values, which are keyed by a unique identifiers. These identifiers must be known to your software and it should use them to select secret values.
+
+ 
