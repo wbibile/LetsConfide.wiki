@@ -51,7 +51,7 @@ The default value is 65536 (0x10000) which selects PCR0.
 Identifies the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values are SHA1 and SHA256.
 
 #### Data section
-Defined under _data_ in the input YAML file, this section allows admins to input secret values keyed by unique identifiers. These identifiers provide binding between the target application that uses secret values and the input YAML file.
+Defined under _data_ in the input YAML file, this section allows admins to input secret values keyed by unique identifiers. These identifiers provide binding between the target application and the input YAML file.
 
 ## Encrypted YAML File
 When the LetsConfide parser sees an [input YAML file](#input-yaml-file) it overwrites it with an encrypted YAML file. 
