@@ -1,5 +1,5 @@
-A YAML file is used to configure and feed secret information to LetsConfide, this file is constructed by the administrator and fed to an application that uses LetsConfide.
-LetsConfide loads this file and immediately overwrites the [input YAML file](#input-yaml-file) with a version that encrypts the secret information.
+A [YAML file](#input-yaml-file) is used to configure and feed secret information to LetsConfide, this file is constructed by the administrator and fed to an application that uses LetsConfide.
+LetsConfide loads this file and immediately overwrites it with a version that encrypts the secret information ([an encrypted YAML file](#encrypted-yaml-file)).
 
 ## Input YAML File
 This file is created by the administrator as shown in the example given below.
@@ -23,7 +23,8 @@ data:
 ```
 
 ###  Header section
-The header section is optional, if not specified these will default to the values shown above.
+The header section is optional, if a header section is not specified LetsConfide will use default values. The default values are the same as those shown in the example above.
+
 #### Key type headers
 Key type headers are _primaryKeyType_,  _storageKeyType_ and _ephemeralKeyType_. The set of key type headers can be any permutation of AES256, AES128, RSA1024 and RSA2048, If a key type header is not defined  it will default to AES256.
 
@@ -31,13 +32,13 @@ Note that RSA1024 is included for compatibility with TPMs that do not implement 
 .
 
 ##### primaryKeyType:
-Defines the type of the primary key that will be generated in the storage hierarchy of the TPM.
+Defines the type of the primary key that will be generated in the storage hierarchy of the TPM. 
 
 ##### storageKeyType:
-Defines the type of the storage key that will be derived from the primary key.
+Defines the type of the storage key that will be secured by the primary key. The resultant (persistent) key will be last link in the chain of keys used to encrypt secret information persisted to disk. 
 
 ##### ephemeralKeyType:
-Defines the type of the ephemeral key used to encrypt data in-memory. The resultant key will be a primary key in the Null hierarchy of the TPM.
+This type of key will be generated as a primary key in the Null hierarchy of the TPM. The resultant (ephemeral) key will be last link in the chain of keys used to encrypt secret information in-memory. 
 
 #### PCR configuration headers
 There are two PCR (Platform Configuration Reigster) configuration headers _pcrSelection_ and _pcrHash_.
@@ -110,7 +111,7 @@ As shown above the _data_ section in the [input YAML file](#input-yaml-file) fil
 
 ## Example: Securing Database Credentials
 
-Our target application is [[EvaluateLetsConfide|EvaluateLetsConfide.java]] this is a Java application that uses LetsConfide to securely retrieve database credentials. [[EvaluateLetsConfide|EvaluateLetsConfide.java]] defines two constants that binds to the [input YAML file](#input-yaml-file).
+Our target application is [[EvaluateLetsConfide|EvaluateLetsConfide.java]], this is a Java application that uses LetsConfide to securely retrieve database credentials. [[EvaluateLetsConfide|EvaluateLetsConfide.java]] defines two constants that binds to the [input YAML file](#input-yaml-file).
 
 ```
     // This key selects database username from LetsConfide.
@@ -119,7 +120,7 @@ Our target application is [[EvaluateLetsConfide|EvaluateLetsConfide.java]] this 
     private static final String DB_PASSWORD_KEY = "dbPassword";
 ```
 
-The shown below is a minimal  [input YAML file](#input-yaml-file) whose keys match the binding shown above.
+Shown below is a minimal  [input YAML file](#input-yaml-file) whose keys match the binding shown above.
 
 File: LetsConfide.yaml:
 ```
@@ -127,13 +128,13 @@ data:
   dbUsername: dbuser1
   dbPassword: WDxb5msP*MFbFbyQ
 ```
-Note: A _headers_  section is not defined in the input YAML, therefore default values will be used.
-
+Note: A _headers_  section is not defined in the input YAML, therefore default values will be used.  
 First [[EvaluateLetsConfide|EvaluateLetsConfide.java]] must instantiate a SensitiveDataManager by parsing the [input YAML file](#input-yaml-file).
 ```
 dataManager = new ConfigParser().parse(yamlFile, TPMDeviceFactory.PLATFORM_INSTANCE);
 ```
-This causes the [input YAML file](#input-yaml-file) to be overwritten with an encrypted version see: [Encrypted YAML File](#Encrypted-yaml-file).
+This causes the [input YAML file](#input-yaml-file) to be overwritten with an encrypted version see: [Encrypted YAML File](#Encrypted-yaml-file). 
+ 
 Now [[EvaluateLetsConfide|EvaluateLetsConfide.java]] can use the SensitiveDataManager to retrieve the database credentials.
 ```
 // Initializing a session is expensive in terms of time and TPM resource usage.
@@ -152,7 +153,7 @@ An instance of SensitiveDataManager acts a facade for accessing services provide
 ### Data Access Session
 Sensitive information is retrieved using an instance of a DataAccessSession. It is expensive to create these sessions as it involves using the TPM to decrypt the data encryption key, however subsequent operations on the session are significantly faster. 
 
-A session defines a period where the data encryption key is not encrypted, therefore if the session is long-lived then a heap dump may capture enough information to decrypt sensitive information. However if heap security is not an issue and performance is more important then, users may keep a DataAccessSession open for a longer period. 
+A session defines a period where the data encryption key is not encrypted, therefore if the session is long-lived then it is possible that a heap dump might capture enough information to decrypt sensitive information. However if heap security is not an issue and performance is more important then, users may keep a DataAccessSession open for a longer period. 
 
 #### DataAccessSession.decrypt(String key):
 This method decrypts a sensitive values corresponding to the given key (Map/dictionary key) using the data encryption key. This operation is significantly fast as the value is decrypted on the host CPU.
