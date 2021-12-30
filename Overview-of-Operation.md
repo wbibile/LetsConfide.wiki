@@ -1,5 +1,5 @@
-A [YAML file](#input-yaml-file) is used to configure and feed secret information to LetsConfide, this file is constructed by the administrator and fed to an application that uses LetsConfide.
-LetsConfide loads this file and immediately overwrites it with a version that encrypts the secret information ([an encrypted YAML file](#encrypted-yaml-file)).
+A [input YAML file](#input-yaml-file) is used to configure and feed secret information to LetsConfide, this file is constructed by the administrator and fed to an application that uses LetsConfide.
+LetsConfide loads this file and immediately overwrites it with a version that encrypts the secret information (an [encrypted YAML file](#encrypted-yaml-file)).
 
 ## Input YAML File
 This file is created by the administrator as shown in the example given below.
@@ -23,11 +23,11 @@ data:
 ```
 
 ###  Header section
-The header section is optional, if a header section is not specified LetsConfide will use default values. The default values are the same as those shown in the example above.
+The header section is optional, if a header section is not specified LetsConfide will use default values.  
+The header values are identical to those shown in the above example.
 
 #### Key type headers
-Key type headers are _primaryKeyType_,  _storageKeyType_ and _ephemeralKeyType_. The set of key type headers can be any permutation of AES256, AES128, RSA1024 and RSA2048. If a key type header is not defined it will default to AES256.
-
+Key type headers are _primaryKeyType_,  _storageKeyType_ and _ephemeralKeyType_. The set of key type headers can be any permutation of AES256, AES128, RSA1024 and RSA2048. If a key type header is not defined it will default to AES256.  
 Note that RSA1024 is included for compatibility with TPMs that do not implement other ciphers, however it is not considered secure.
 
 ##### primaryKeyType:
@@ -43,8 +43,9 @@ This type of key will be generated as a primary key in the Null hierarchy of the
 There are two PCR (Platform Configuration Reigster) configuration headers _pcrSelection_ and _pcrHash_.
 
 ##### pcrSelection
-Selects PCR registers, this header supports selecting up to 24 PCR registers simultaneously.
-The header value is an integer whose format is as described in the [TPM 2.0 specification ](https://trustedcomputinggroup.org/resource/tpm-library-specification/) see: "(Part 1) architecture" section 17.5: "Selecting Multiple PCR". The default value is 65536 (0x10000) which selects PCR0.
+Selects PCR registers, this supports selecting 24 PCR registers simultaneously.
+The header value is an integer whose format is as described in the [TPM 2.0 specification ](https://trustedcomputinggroup.org/resource/tpm-library-specification/) see: "(Part 1) architecture" section 17.5: "Selecting Multiple PCR".  
+The default value is 65536 (0x10000) which selects PCR0.
 
 ##### pcrHash
 Identifies the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values are SHA1 and SHA256.
