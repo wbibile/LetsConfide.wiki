@@ -26,19 +26,18 @@ data:
 The header section is optional, if a header section is not specified LetsConfide will use default values. The default values are the same as those shown in the example above.
 
 #### Key type headers
-Key type headers are _primaryKeyType_,  _storageKeyType_ and _ephemeralKeyType_. The set of key type headers can be any permutation of AES256, AES128, RSA1024 and RSA2048, If a key type header is not defined  it will default to AES256.
+Key type headers are _primaryKeyType_,  _storageKeyType_ and _ephemeralKeyType_. The set of key type headers can be any permutation of AES256, AES128, RSA1024 and RSA2048. If a key type header is not defined it will default to AES256.
 
 Note that RSA1024 is included for compatibility with TPMs that do not implement other ciphers, however it is not considered secure.
-.
 
 ##### primaryKeyType:
 Defines the type of the primary key that will be generated in the storage hierarchy of the TPM. 
 
 ##### storageKeyType:
-Defines the type of the storage key that will be secured by the primary key. The resultant (persistent) key will be last link in the chain of keys used to encrypt secret information persisted to disk. 
+Defines the type of the storage key that will be secured by the primary key. The resultant (persistent) key will be the last link in the chain of keys used to encrypt secret information persisted to disk. 
 
 ##### ephemeralKeyType:
-This type of key will be generated as a primary key in the Null hierarchy of the TPM. The resultant (ephemeral) key will be last link in the chain of keys used to encrypt secret information in-memory. 
+This type of key will be generated as a primary key in the Null hierarchy of the TPM. The resultant (ephemeral) key will be the last link in the chain of keys used to encrypt secret information in-memory. 
 
 #### PCR configuration headers
 There are two PCR (Platform Configuration Reigster) configuration headers _pcrSelection_ and _pcrHash_.
