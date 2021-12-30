@@ -1,1 +1,3 @@
-LetsConfide helps secure secret information by leveraging the TPM 2.0 (Trusted Platform Module) module found on the system.  LetsConfide encrypts secrete information using a chain of keys where, the last two links in this chain are TPM managed. Additionally a hardware based root-of-trust is established to authenticate access to these keys.
+LetsConfide helps secure secret information by leveraging the Trusted Platform Module (TPM) on your system. The distinguishing feature of LetsConfide are the integrity checks it performs on the Root of Trust Measurement (RTM) before decrypting any data. 
+
+Note that, LetsConfide requires a TPM 2.0 device to be present on your system.
