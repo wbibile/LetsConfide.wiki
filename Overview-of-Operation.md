@@ -52,7 +52,7 @@ Identifies the PCR bank (corresponding to a hashing algorithm) from which the PC
 #### Data section
 Defined under _data_ in the input YAML file, this section allows admins to input secret values keyed by unique identifiers. These identifiers provide binding between the target application that uses secret values and the input YAML file.
 
-## Encrypted YAML file
+## Encrypted YAML File
 When the LetsConfide parser sees an [input YAML file](#input-yaml-file) it overwrites it with an encrypted YAML file. 
 This file has the following properties:
 * It can be passed to the LetsConfide parser instead of the original file
@@ -107,3 +107,57 @@ encryptedData:
   - kiHFAfx1
 ```
 As shown above the _data_ section in the [input YAML file](#input-yaml-file) file is replaced by an _encryptedData_ section, which contains the necessary information to securely reconstitute the secret information. Details of the various sub-sections in _encryptedData_ will be discussed under LetsConfide architecture.
+
+## Example: Securing Database Credentials
+
+Our target application is [[EvaluateLetsConfide|EvaluateLetsConfide.java]] this is a Java application that uses LetsConfide to securely retrieve database credentials. [[EvaluateLetsConfide|EvaluateLetsConfide.java]] defines two constants that binds to the [input YAML file](#input-yaml-file).
+
+```
+    // This key selects database username from LetsConfide.
+    private static final String DB_USERNAME_KEY = "dbUsername";
+    // This key selects database password from LetsConfide.
+    private static final String DB_PASSWORD_KEY = "dbPassword";
+```
+
+The shown below is a minimal  [input YAML file](#input-yaml-file) whose keys match the binding shown above.
+
+File: LetsConfide.yaml:
+```
+data:
+  dbUsername: dbuser1
+  dbPassword: WDxb5msP*MFbFbyQ
+```
+Note: A _headers_  section is not defined in the input YAML, therefore default values will be used.
+
+First [[EvaluateLetsConfide|EvaluateLetsConfide.java]] must instantiate a SensitiveDataManager by parsing the [input YAML file](#input-yaml-file).
+```
+dataManager = new ConfigParser().parse(yamlFile, TPMDeviceFactory.PLATFORM_INSTANCE);
+```
+This causes the [input YAML file](#input-yaml-file) to be overwritten with an encrypted version see: [Encrypted YAML File](#Encrypted-yaml-file).
+Now [[EvaluateLetsConfide|EvaluateLetsConfide.java]] can use the SensitiveDataManager to retrieve the database credentials.
+```
+// Initializing a session is expensive in terms of time and TPM resource usage.
+try(SensitiveDataManager.DataAccessSession session = dataManager.startDataAccessSession())
+{
+     // When a session is open the ephemeral data-encryption-key is decrypted in memory.
+    // this make subsequent operations faster. However, data is vulnerable as a heap dump
+    // can reveal the key and the data being encrypted.
+    initDatabase(new String(session.decrypt(DB_USERNAME_KEY)), session.decrypt(DB_PASSWORD_KEY));
+
+}
+```
+### Sensitive Data Manager
+An instance of SensitiveDataManager acts a facade for accessing services provided by LetsConfide. Avoid creating multiple SensitiveDataManagers for the same YAML file as it is expensive to create these in terms of performance and TPM resource usage, prefer using a global instance.
+
+### Data Access Session
+Sensitive information is retrieved using an instance of a DataAccessSession. It is expensive to create these sessions as it involves using the TPM to decrypt the data encryption key, however subsequent operations on the session are significantly faster. 
+
+A session defines a period where the data encryption key is not encrypted, therefore if the session is long-lived then a heap dump may capture enough information to decrypt sensitive information. However if heap security is not an issue and performance is more important then, users may keep a DataAccessSession open for a longer period. 
+
+#### DataAccessSession.decrypt(String key):
+This method decrypts a sensitive values corresponding to the given key (Map/dictionary key) using the data encryption key. This operation is significantly fast as the value is decrypted on the host CPU.
+ 
+
+#### DataAccessSession.close(): 
+Is an implementation of the java.lang.AutoCloseable interface. This method is responsible for clearing the decrypted data encryption key from memory.
+
