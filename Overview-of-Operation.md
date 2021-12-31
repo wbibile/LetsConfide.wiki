@@ -24,10 +24,10 @@ data:
 
 ###  Header section
 The header section is optional, if a header section is not specified LetsConfide will use default values.  
-The header values are identical to those shown in the above example.
+The default header values are identical to those shown in the above example.
 
 #### Key type headers
-Key type headers are _primaryKeyType_,  _storageKeyType_ and _ephemeralKeyType_. The set of key type headers can be any permutation of AES256, AES128, RSA1024 and RSA2048. If a key type header is not defined it will default to AES256.  
+Key type headers are _primaryKeyType_,  _storageKeyType_ and _ephemeralKeyType_. The set of key type headers can be any permutation of AES256, AES128, RSA1024 and RSA2048. Undefined key type headers default to AES256.  
 Note that RSA1024 is included for compatibility with TPMs that do not implement other ciphers, however it is not considered secure.
 
 ##### primaryKeyType:
@@ -45,7 +45,7 @@ There are two PCR (Platform Configuration Reigster) configuration headers _pcrSe
 ##### pcrSelection
 Selects PCR registers, this supports selecting 24 PCR registers simultaneously.
 The header value is an integer whose format is as described in the [TPM 2.0 specification ](https://trustedcomputinggroup.org/resource/tpm-library-specification/) see: "(Part 1) architecture" section 17.5: "Selecting Multiple PCR".  
-The default PCR selection is 65536 (0x10000) this selects PCR0.
+The default PCR selection is 65536 (0x10000) which selects PCR0.
 
 ##### pcrHash
 Identifies the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values are SHA1 and SHA256.  
@@ -121,21 +121,17 @@ Our target application is [[EvaluateLetsConfide|EvaluateLetsConfide.java]], this
     private static final String DB_PASSWORD_KEY = "dbPassword";
 ```
 
-Shown below is a minimal  [input YAML file](#input-yaml-file) whose keys match the binding shown above.
-
-File: LetsConfide.yaml:
+Shown below is a minimal  [input YAML file](#input-yaml-file) whose keys match the binding shown above.  
 ```
 data:
   dbUsername: dbuser1
   dbPassword: WDxb5msP*MFbFbyQ
 ```
-Note: A _headers_  section is not defined in the input YAML, therefore default values will be used.  
 First [[EvaluateLetsConfide|EvaluateLetsConfide.java]] must instantiate a SensitiveDataManager by parsing the [input YAML file](#input-yaml-file).
 ```
 dataManager = new ConfigParser().parse(yamlFile, TPMDeviceFactory.PLATFORM_INSTANCE);
 ```
-This causes the [input YAML file](#input-yaml-file) to be overwritten with an encrypted version see: [Encrypted YAML File](#Encrypted-yaml-file). 
- 
+This causes the [input YAML file](#input-yaml-file) to be overwritten with an encrypted version see: [Encrypted YAML File](#Encrypted-yaml-file).  
 Now [[EvaluateLetsConfide|EvaluateLetsConfide.java]] can use the SensitiveDataManager to retrieve the database credentials.
 ```
 // Initializing a session is expensive in terms of time and TPM resource usage.
