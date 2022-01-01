@@ -67,10 +67,10 @@ This file has the following properties:
 
 ```
 headers:
-  primaryKeyType: AES128
-  storageKeyType: AES128
-  ephemeralKeyType: AES128
-  pcrSelection: '65536'
+  primaryKeyType: AES256
+  storageKeyType: AES256
+  ephemeralKeyType: AES256
+  pcrSelection: 65536
   pcrHash: SHA256
 encryptedData:
   seed:
