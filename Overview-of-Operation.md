@@ -74,39 +74,36 @@ headers:
   pcrHash: SHA256
 encryptedData:
   seed:
-  - oEYt4C8/TGA1v1hcw/LpbdsHK68zf7nQl/0I8XxKSoE=
-  - Y7UCApDZMJBCMgj0oyCUxr5yoHjnnWQaYK2fFGsmJcs=
+  - AneVNYJAcLy1mxVHv6EBDH19iKQOmG5SWvWYKJEuTRyxYzMS
+  - mpbnTL8j5m4IMVatxW+AVAm0v/UopdB0epxlTw==
   encryptedKey:
-  - ABDmBRMLKV4mZUnqjJ4M1+U8ACDG1iWO05qzZpiOQks=
-  - tzg19H8l1QFPLO1wguObzRSJd3U=
+  - ABAeNG2rlASkeA9D+cEcUfmiACCSkdaCR0jZvc8ctA76CAXo
+  - U3jrFXV3YEBt5lJM8iRs7A==
   cipherData:
-  - XXv+i1WpRuG4z53KsD09kFZclpEX68edlAeCBzkvXWQ=
-  - QWhvdGIBzIeyA/FCtXAjWDKV8Kfakmf/fi1aFP5nDdI=
-  - LGEeHppm8GfrxYB4kzA0ow4JcYH9Cq8R2Q/B3/FjVEc=
-  - aXo/vw2Ft1BqukDk0GIH4PHzcdbYUK/G0PbXDQDR7vA=
-  - E8wW+Te/FUFAQ+yzRodUx1rDvHUO9HWgv6/D3PgHG7Y=
-  - MSWSSqEMwRcJmEb9PUbml8hMOVzB3ZB1l0s8obNC2wg=
-  - iZoI/tiqnmFWjLqN7fk0jKyhh9eXLkiSe9UWXriN0K8=
-  - lTzxG9vdIT7sbSUYaXN2tYJ5kmtiPn2REkmttaUwdwA=
-  - +aZ3T3vnmORiUeMa1ncI6biDPZREL55ZiC4PWLMemGo=
-  - hAjOtVqlhdPoMS7LyTTvM8hxkn2ZmAIEE34Cpw/FsYI=
-  - D9m3tH596d9ORyxn6WB/EoC6iztJ5dqeKcyJ+Wc6xvE=
-  - YRvvqnwoyu70qUz4cOOaNqyySvOmQv+2d7HC/peMx/s=
-  - bqPi5ha7Ao9L7Xz0O5tsuT9PCxImDLTp74WN6c+9Y+M=
-  - bqiAH7cmzVHUzLY4WHbNfNsJWirw/gsOrMU4KnaqUr8=
-  - tde0lftAoGe/mKs4dXQM9jUTNgQZsjoeEA8F3hzZVgY=
-  - 8DrGxBKdTvB+A3FCCmdeYGUIaSnEepRxKJI5czh0rfo=
-  - SGaXz8jMwA5PGWV/etTzaHJYZrKPkarsoZmH/QuTyRw=
-  - 7KwLHPXE29K9dDj5a5pXwQ==
+  - MGqjKN/QI3Z2v3PKGjFUECzfrKpDpzzPo+FzqFSnZoN1ffEk
+  - qLP+I9CwQnmGQaTzWk2vgjoc/iERjfpKxUN/FL3Zjax6TXh9
+  - os6RapDIdDi50JOb/Sw48hC0saDv884QaanKZF/nPlfexLOO
+  - PsxGwXJXpqgunjg+DdjOSU0ydz5XGEDwtxzNwuhNM+m7Zh+t
+  - OsBEevg4URu4NF0IVyQ/QVYqex6z4eh1/OAVFmMCdzpkzZ8R
+  - 6k6AKtxP425yONQS25GXmkUEmFUryWcywKgin2j6vOekynwy
+  - ez/P36uOmD8zUNIhUCY5X8/lLUhQylitFsAF3LeouV5CZIV4
+  - AMKWS/kVdnEP3w0fb/VSoot4VullNPRZm96r4Wotmvf5ZiqN
+  - tt2xv3JjFwUMJNjinoARSSknXIcUyFKg5waezo7xnsdz6CHD
+  - vsWBS7OETl/ED+JTS6+NOyv3WeJqRxX3dV/s74+gvyFC4ser
+  - lSUPIBtF4ZQvn++RnfK0nk/EOudV91t2MyglWqdMvAq1+KBU
+  - Tx1E0M5DuGrFiFCVnJjYInk4i1mRX/Ot9zsWATLSindMOsJ5
+  - Fh5Vq7p5BVF1VjoBfkQOCGrY9i/ptzCXaH82HoC6tsUOVt2h
+  - HhqHP0eALXtoWRbGg+9aKAbTAyCu0Vtdlhpie1RxErwor6+f
+  - 9hDUpIlfCiQ9J7G+bXxw657CtGyruS0px/vy4HZQc6MPMfK+
+  - s8y4mB0CY5sRpZHX7tGMMOclcSs=
   deviceTokens:
-  - AJAAjgAgcD5oE9tmRvpp/FKrT8X/u6/LJ4US++3ZhZw=
-  - m4vt94zbABCDhrG/qv/fyZhvxCH9nNI2xDhSvhfimkE=
-  - fSWHwZ3dZihmE5qAEYZCpi8zXHBbsebn83Zt4Knn1I8=
-  - LvtItSJBpkPiTF9N178Z4wji9rCtzKmsvfK4pWsemoA=
-  - cQ6T9nnCu02IlPoVQzsOKq/KAFIAJQALAAYAMgAgCTw=
-  - 60EYHUeAiGLXlGJo7moXoQ49G3mzI1G8VuS+rO/wAAY=
-  - AIAAQwAg8yVqxr2zQ4kGAnWbLewA+o7hX4oN35AjYBE=
-  - kiHFAfx1
+  - AJAAjgAgMIesLB5mMfvkJbHOLzcCngARsc5OrVJbl6KqtNdg
+  - Hj0AEOmqxzUQzSGf9Mhxo1O9ZC7SjtRQDFPBMOH6DUMWnVWg
+  - SBzzoMOAmHD0bvdF3kB/OFVVstFvlteodSRm8SxufB3uQFJN
+  - QvlArS9qqbD/QcMOo83kd1p5yxxFq3zEQVkHnO/73xMZWwdl
+  - VRIAUgAlAAsABgAyACAJPOtBGB1HgIhi15RiaO5qF6EOPRt5
+  - syNRvFbkvqzv8AAGAIAAQwAgKT4x/nFISdpP49iJML+GkcEI
+  - 45kz/LFtfRr/cogQsVA=
 ```
 As shown above the _data_ section in the [input YAML file](#input-yaml-file) file is replaced by an _encryptedData_ section, which contains the necessary information to securely reconstitute the secret information. Details of the various sub-sections in _encryptedData_ will be discussed under LetsConfide architecture.
 
