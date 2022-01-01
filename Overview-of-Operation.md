@@ -150,9 +150,9 @@ Sensitive information is retrieved using an instance of a DataAccessSession. It 
 A session defines a period where the data encryption key is not encrypted, therefore if the session is long-lived then it is possible that a heap dump might capture enough information to decrypt sensitive information. However if heap security is not an issue and performance is more important then, users may keep a DataAccessSession open for a longer period. 
 
 #### DataAccessSession.decrypt(String key):
-This method decrypts a sensitive values corresponding to the given key (Map/dictionary key) using the data encryption key. This operation is significantly fast as the value is decrypted on the host CPU.
+This method decrypts a sensitive values corresponding to the given key (Map/dictionary key) using the data encryption key. This operation is significantly fast as it is performed on the host CPU.
  
 
 #### DataAccessSession.close(): 
-Is an implementation of the java.lang.AutoCloseable interface. This method is responsible for clearing the decrypted data encryption key from memory.
+Is an implementation of the java.lang.AutoCloseable. Clears the decrypted data encryption key from memory.
 
