@@ -1,5 +1,5 @@
-£# Data formats
-This section describes data formats used by LetsConfide 
+## Data formats
+Describes data formats used by LetsConfide.
 
 ### Bytes to YAML transformation
 The following method is used to represent a byte array as a YAML array
@@ -31,7 +31,7 @@ This is a primary key attached to the storage hierarchy.
 
 ### Storage key
 This key is used to encrypt (wrap) the  [data encryption Key](#Encryption-Key), it is attached to the storage hierarchy of the TPM via the [primary key].
-PCR registers selected according [PCR configuration headers] are used in combination with a PCRPloicy session to authenticate access to this key.
+PCR registers selected according [PCR-configuration-headers](Overview-of-Operation#PCR-configuration-headers) are used in combination with a PCRPloicy session to authenticate access to this key.
 
 ### Ephemeral Key
 This key is part of the chain of keys used to encrypt data in-memory, it is a primary key in the null hierarchy of the TPM.
