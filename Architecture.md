@@ -20,7 +20,7 @@ keep in mind that this limits the size of the data that can be stored in this da
 A composite byte array is constructed by concatenating sized byte arrays.
 `CompositeByteArray = SizedByteArray[0]+sizedByteArray[1]+...+sizedByteArray[n-1]`
 
-#### PKCS#7 padded data
+#### PKCS 7 padded data
 PKCS#7 padding is applied to data prior being encrypted, PKCS#7 block size used is 32 bytes.
 
 ## TPM keys
@@ -51,17 +51,17 @@ IV and associated-text are derived as follows.
 
 ### CipherData
 Cipher data is a YAML array constructed by encrypting the key-value information provided in the _data_ section of the [input YAML file], using the following method.
-* Transform key and value strings into a [composite byte array]
-``` toBytes(StringEntry): [sizedBytes]([padPKCS7](utf8Bytes(stringEntry)))
+    toBytes(StringEntry): [sizedBytes](#Sized-Byte-Arrays)([padPKCS7](#PKCS-7-padded-data)(utf8Bytes(stringEntry)))
+```
     keyValueBytes = toBytes(key0)+toBytes(value0)+toBytes(key1)+toBytes(value1)+...+toBytes(key[n-1])+toBytes(value[n-1])
- ```
-* Decrypt the [EncryptionKey]  using the [Storage Key]
-* Encrypt the keyValueBytes using the [EncryptionKey] 
-* Apply [bytes to YAML transformation] to the encrypted byte array
+``` 
+* Decrypt the [EncryptionKey](#Encryption-Key)  using the [Storage Key](#Storage-Key)
+* Encrypt the keyValueBytes using the [EncryptionKey] (#Encryption-Key)
+* Apply [bytes to YAML transformation](#Bytes-to-YAML-transformation) to the encrypted byte array
 
 ### deviceTokens
 This stores a [compound byte array] using [bytes to YAML transformation].
-The compound byte array contains the private bytes followed by the public bytes of the [storageKey].
+The compound byte array contains the private bytes followed by the public bytes of the [storage Key](#Encryption-Key).
 This information is used to reconstitute the storage key at a later time.
 
 
