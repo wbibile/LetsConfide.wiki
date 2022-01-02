@@ -23,21 +23,19 @@ data:
 ```
 
 ###  Header section
-The header section is optional, if a header section is not specified LetsConfide will use default values.  
-The default header values are identical to those shown in the above example.
+This section is optional, the default header values are identical to those shown in the above example.
 
 #### Key type headers
 Key type headers are _primaryKeyType_,  _storageKeyType_ and _ephemeralKeyType_. The set of key type headers can be any permutation of AES256, AES128, RSA1024 and RSA2048. Undefined key type headers default to AES256.  
 Note that RSA1024 is included for compatibility with TPMs that do not implement other ciphers, however it is not considered secure.
 
 ##### primaryKeyType:
-Defines the type of the primary key that will be generated in the storage hierarchy of the TPM. 
-
+Defines the type of the [primary key](architecture#primary-key).
 ##### storageKeyType:
-Defines the type of the storage key that will be secured by the primary key. The resultant (persistent) key will be the last link in the chain of keys used to encrypt secret information persisted to disk. 
+Defines the type of the [storage key](architecture#storage-key). 
 
 ##### ephemeralKeyType:
-This type of key will be generated as a primary key in the Null hierarchy of the TPM. The resultant (ephemeral) key will be the last link in the chain of keys used to encrypt secret information in-memory. 
+Defines the type of the [ephemeral key](architecture#ephemeral-key).  
 
 #### PCR configuration headers
 There are two PCR (Platform Configuration Reigster) configuration headers _pcrSelection_ and _pcrHash_.
@@ -105,7 +103,7 @@ encryptedData:
   - syNRvFbkvqzv8AAGAIAAQwAgKT4x/nFISdpP49iJML+GkcEI
   - 45kz/LFtfRr/cogQsVA=
 ```
-As shown above the _data_ section in the [input YAML file](#input-yaml-file) file is replaced by an _encryptedData_ section, which contains the necessary information to securely reconstitute the secret information. Details of the various sub-sections in _encryptedData_ will be discussed under LetsConfide architecture.
+As shown above the _data_ section in the [input YAML file](#input-yaml-file) file is replaced by an _encryptedData_ section, which contains the necessary information to securely reconstitute the secret information. Details of the various sub-sections in _encryptedData_ will be discussed under  [architecture](architecture#encrypted-data).
 
 ## Example: Securing Database Credentials
 
@@ -147,7 +145,7 @@ An instance of SensitiveDataManager acts a facade for accessing services provide
 ### Data Access Session
 Sensitive information is retrieved using an instance of a DataAccessSession. It is expensive to create these sessions as it involves using the TPM to decrypt the data encryption key, however subsequent operations on the session are significantly faster. 
 
-A session defines a period where the data encryption key is not encrypted, therefore if the session is long-lived then it is possible that a heap dump might capture enough information to decrypt sensitive information. However if heap security is not an issue and performance is more important then, users may keep a DataAccessSession open for a longer period. 
+A session defines a period where the data encryption key is not encrypted, therefore if the session is long-lived then it is possible that a heap dump may capture enough information to decrypt sensitive information. However if heap security is not an issue and performance is more important then, users may keep a DataAccessSession open for a longer period. 
 
 #### DataAccessSession.decrypt(String key):
 This method decrypts a sensitive values corresponding to the given key (Map/dictionary key) using the data encryption key. This operation is significantly fast as it is performed on the host CPU.
