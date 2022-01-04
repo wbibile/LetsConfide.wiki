@@ -45,8 +45,8 @@ Key bytes encrypted (wrapped) using the [storage key](#storage-key) are [transfo
 
 ### seed
 A 512 bit value randomly generated using the TPM. This is used to derive the Initialization Vector (IV) and the associated-text value for the GCM mode of operation used with the [encryption key](#EncryptionKey). The IV and associated-text are derived as follows.
-* IV = first12BytesOf(SHA256(seed))
-* associatedText = seed
+* IV = copyOfBytes(source=seed, startInclusive=0, endExclusive=12)
+* associatedText = copyOfBytes(source=seed, startInclusive=12, endExclusive=64)
 
 ### cipherData
 Cipher data is a YAML array constructed by encrypting the key-value information provided in the _data_ section of the [input YAML file](Overview-of-Operation#input-yaml-file), using the following method.
