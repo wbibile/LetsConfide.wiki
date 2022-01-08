@@ -38,7 +38,7 @@ This key is used to encrypt (wrap) the  [data encryption Key](#Encryption-Key), 
 This key is part of the chain of keys used to encrypt data in-memory, it is a primary key in the null hierarchy of the TPM.
 
 ## Host Key encryption 
-The [storage](#storage-key) and [ephemeral](#ephemeral-key) are used as to encrypt (wrap) data encryption keys. The method of wrapping depends on the [configured cipher](Overview-of-Operation#PCR-configuration-headers).
+The [storage](#storage-key) and [ephemeral](#ephemeral-key) keys are used to encrypt (wrap) data encryption keys. The method of wrapping depends on the [configured cipher](Overview-of-Operation#Key-type-headers).
 
 ### Key Encryption with AES
 This section describes a TPM based AES128 or AES256 key encryption key used to encrypt a AES256 data encryption key (DEK).
@@ -54,7 +54,7 @@ The key is encrypted using the following method
   * first the encrypted bytes from the previous step 
   * followed by the generated IV
 
-Note that TPMs do now support key wrap operations such as AESWrap therefor to mitigate risks, the above method of using a random nonce and IV is employed. 
+Note that TPMs do now support key wrap operations such as AESWrap therefore to mitigate risks, the above method of using a random nonce and IV is employed. 
 
 ## Encrypted Data 
 This describes the _encryptedData_ section within the [encrypted YAML file](Overview-of-Operation#encrypted-yaml-file), which is used to secure the sensitive information.  
