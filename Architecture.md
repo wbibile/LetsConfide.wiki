@@ -37,6 +37,25 @@ This key is used to encrypt (wrap) the  [data encryption Key](#Encryption-Key), 
 ### Ephemeral Key
 This key is part of the chain of keys used to encrypt data in-memory, it is a primary key in the null hierarchy of the TPM.
 
+## Host Key encryption 
+The [storage](#storage-key) and [ephemeral](#ephemeral-key) are used as to encrypt (wrap) data encryption keys. The method of wrapping depends on the [configured cipher](Overview-of-Operation#PCR-configuration-headers).
+
+### Key Encryption with AES
+This section describes a TPM based AES128 or AES256 key encryption key used to encrypt a AES256 data encryption key (DEK).
+The key is encrypted using the following method
+* Using the TPM generate a random 16 byte IV(Initialization Vector)
+* Using the TPM generate a 32 byte nonce 
+* Concatenate the 32 bytes of the  AES256 DEK and the nonce (in the specified order)
+* AES-encrypt the concatenated bytes (from the above step) using the following
+  * TPM based AES key (128 bit or 256 bit)
+  * CFB block cipher mode of operation 
+  * Generated IV
+* Create a [sized byte array](#Sized-Byte-Arrays) by combining 
+  * first the encrypted bytes from the previous step 
+  * followed by the generated IV
+
+Note that TPMs do now support key wrap operations such as AESWrap therefor to mitigate risks, the above method of using a random nonce and IV is employed. 
+
 ## Encrypted Data 
 This describes the _encryptedData_ section within the [encrypted YAML file](Overview-of-Operation#encrypted-yaml-file), which is used to secure the sensitive information.  
 The _encryptedData_ section consist of the following sub sections.
