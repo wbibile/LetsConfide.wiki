@@ -1,5 +1,4 @@
-An [input YAML file](#input-yaml-file) is used to configure and feed secret information to LetsConfide, this file is constructed by the administrator and fed to an application that uses LetsConfide.
-LetsConfide loads this file and immediately overwrites it with a version that encrypts the secret information (an [encrypted YAML file](#encrypted-yaml-file)).
+An [input YAML file](#input-yaml-file) constructed by an administrator is used to configure and feed secret information to LetsConfide. LetsConfide loads this file and immediately overwrites it with a version that encrypts the secret information (an [encrypted YAML file](#encrypted-yaml-file)).
 
 ## Input YAML File
 This file is created by the administrator as shown in the example given below.
