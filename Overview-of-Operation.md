@@ -40,7 +40,7 @@ Defines the type of the [ephemeral key](architecture#ephemeral-key).
 TPM root of trust is based on measurements stored in the PCR (Platform Configuration Register) registers, the set of headers described here configures the Root of Trust Measurement (RTM) used by LetsConfide. There are two PCR (Platform Configuration Register) configuration headers _pcrSelection_ and _pcrHash_.
 
 ##### pcrSelection
-This is specified as a 24 bit unsigned big-endian integer. Bitmasks identifies the indexes of the PCR registers that are selected, according to the following scheme.
+This is specified as a 24 bit unsigned big-endian integer. Bitmasks identify indexes of the PCR registers to be selected according to the following scheme.
 
 ```
  [(07)(06)(05)(04)(03)(02)(01)(00)] [(15)(14)(13)(12)(11)(10)(09)(08)] [((23)(22)(21)(20)(19)(18)(17)(16)]
@@ -48,7 +48,7 @@ This is specified as a 24 bit unsigned big-endian integer. Bitmasks identifies t
                MSB                                                                      LSB
 ```
 
-
+The default _pcrSelection_ value is 65536 which selects PCR0 containing the Core Root of Trust Measurement (CRTM). 
 ##### pcrHash
 Identifies the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values are SHA1 and SHA256.  
 The default PCR hash is SHA256.
