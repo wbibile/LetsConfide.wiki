@@ -37,12 +37,17 @@ Defines the type of the [storage key](architecture#storage-key).
 Defines the type of the [ephemeral key](architecture#ephemeral-key).  
 
 #### PCR configuration headers
-There are two PCR (Platform Configuration Reigster) configuration headers _pcrSelection_ and _pcrHash_.
+TPM root of trust is based on measurements stored in the PCR (Platform Configuration Register) registers, the set of headers described here configures the Root of Trust Measurement (RTM) used by LetsConfide. There are two PCR (Platform Configuration Register) configuration headers _pcrSelection_ and _pcrHash_.
 
 ##### pcrSelection
-Selects PCR registers, this supports selecting 24 PCR registers simultaneously.
-The header value is an integer whose format is as described in the [TPM 2.0 specification ](https://trustedcomputinggroup.org/resource/tpm-library-specification/) see: "(Part 1) architecture" section 17.5: "Selecting Multiple PCR".  
-The default PCR selection is 65536 (0x10000) which selects PCR0.
+This is specified as a 24 bit unsigned big-endian integer. Bitmasks identifies the indexes of the PCR registers that are selected, according to the following scheme.
+
+```
+ [(07)(06)(05)(04)(03)(02)(01)(00)] [(15)(14)(13)(12)(11)(10)(09)(08)] [((23)(22)(21)(20)(19)(18)(17)(16)]
+                ^                                                                        ^  
+               MSB                                                                      LSB
+```
+
 
 ##### pcrHash
 Identifies the PCR bank (corresponding to a hashing algorithm) from which the PCR registers are selected, possible values are SHA1 and SHA256.  
