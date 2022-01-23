@@ -45,7 +45,7 @@ This section describes a TPM based AES128 or AES256 key encryption key used to e
 The key is encrypted using the following method
 * Using the TPM generate a random 16 byte IV(Initialization Vector)
 * Using the TPM generate a 32 byte nonce 
-* Concatenate the 32 bytes of the  AES256 DEK and the nonce (in the specified order)
+* Concatenate the nonce and the 32 byte AES256 DEK (in the specified order)
 * AES-encrypt the concatenated bytes (from the above step) using the following
   * TPM based AES key (128 bit or 256 bit)
   * CFB block cipher mode of operation 
