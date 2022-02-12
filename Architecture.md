@@ -95,13 +95,17 @@ A 512 bit value randomly generated using the TPM. This is used to derive the Ini
 * associatedText = copyOfBytes(source=seed, startInclusive=12, endExclusive=64)
 
 ### cipherData
-Cipher data is a YAML array constructed by encrypting the key-value information provided in the _data_ section of the [input YAML file](Overview-of-Operation#input-yaml-file), using the following method.
-    toBytes(StringEntry): [sizedBytes](#Sized-Byte-Arrays)([padPKCS7](#PKCS-7-padded-data)(utf8Bytes(stringEntry)))
-```
-    keyValueBytes = toBytes(key0)+toBytes(value0)+toBytes(key1)+toBytes(value1)+...+toBytes(key[n-1])+toBytes(value[n-1])
-``` 
-* Decrypt the [encryption key](#Encryption-Key)  using the [storage key](#Storage-Key)
-* Encrypt keyValueBytes using the [encryption key](#Encryption-Key)
+Cipher data is a YAML array constructed by encrypting the key-value information provided in the _data_ section of the [input YAML file](Overview-of-Operation#input-yaml-file), using the following method.\
+Define constructs the _keyValueBytes_ that needs to be encrypted as follows:
+>_keyValueBytes = toBytes(key0)+toBytes(value0)+toBytes(key1)+toBytes(value1)+...+toBytes(key[n-1])+toBytes(value[n-1])_
+> 
+The _toBytes_ function is defined as follows:
+>_toBytes(StringEntry): [sizedBytes](#Sized-Byte-Arrays)([padPKCS7](#PKCS-7-padded-data)(utf8Bytes(stringEntry)))_
+>
+* Generate a persistent data encryption key
+  * This will be an AES256 key used in GCM mode: see [Integrity checks](#integrity-checks) for details
+* Encrypt keyValueBytes using this key
+* Store the key persistent key for later use (see [encryptedKey section](#encryptedKey))
 * Apply [bytes to YAML transformation](#Bytes-to-YAML-transformation) to the encrypted byte array
 
 ### deviceTokens
@@ -110,3 +114,7 @@ The composite byte array contains the private bytes followed by the public bytes
 This information is used to reconstitute the [storage key](#Storage-Key) at a later time.
 
 
+
+***
+
+***
