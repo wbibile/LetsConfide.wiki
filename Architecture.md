@@ -96,7 +96,7 @@ A 512 bit value randomly generated using the TPM. This is used to derive the Ini
 
 ### cipherData
 Cipher data is a YAML array constructed by encrypting the key-value information provided in the _data_ section of the [input YAML file](Overview-of-Operation#input-yaml-file), using the following method.\
-Define constructs the _keyValueBytes_ that needs to be encrypted as follows:
+Constructs the _keyValueBytes_ to be encrypted as follows:
 >_keyValueBytes = toBytes(key0)+toBytes(value0)+toBytes(key1)+toBytes(value1)+...+toBytes(key[n-1])+toBytes(value[n-1])_
 > 
 The _toBytes_ function is defined as follows:
