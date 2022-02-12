@@ -3,7 +3,7 @@ The TPM 2.0 specification published by the Trusted Computing Group can be found 
 <https://trustedcomputinggroup.org/resource/tpm-library-specification/>).
 
 ## TPM Architecture
-Part 1 of the specification is [_Architecture_](https://trustedcomputinggroup.org/resource/tpm-library-specification). This PDF documents describes the architecture of the TPM. 
+Part 1 of the specification is [_Architecture_](https://trustedcomputinggroup.org/wp-content/uploads/TCG_TPM2_r1p59_Part1_Architecture_pub.pdf). This PDF documents describes the architecture of the TPM. 
 
 ### Primary Key: 
 See section 4.66: "A key derived from a Primary Seed that is associated with the hierarchy of the Primary Seed"
