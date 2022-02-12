@@ -55,7 +55,7 @@ The key is encrypted using the following method
   * followed by the generated IV
 
 #### Notes about using CFB mode 
-CFB (Cipher Feedback) block cipher mode of operation is used with an AES block cipher to wrap the data encryption key, this mode is not optimal however it is the best option after considering all the ciphers supported by the TPM specification (see [Supported Algorithms](References.md#supported-algorithms)).
+CFB (Cipher Feedback) block cipher mode of operation is used with an AES block cipher to wrap the data encryption key, this mode is not optimal however it is the best option after considering all the ciphers supported by the TPM specification (see [Supported Algorithms](References#supported-algorithms)).
 Details about how the problems with using CFB are mitigated under the [Key Wrap Support](#key-wrap-support) section.
 
 ### Key Wrap with RSA
