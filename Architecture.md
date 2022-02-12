@@ -38,15 +38,15 @@ This key is used to encrypt (wrap) the  [data encryption Key](#Encryption-Key), 
 This key is part of the chain of keys used to encrypt data in-memory, it is a primary key in the null hierarchy of the TPM.
 
 ## Host Key encryption 
-The [storage](#storage-key) and [ephemeral](#ephemeral-key) keys are used to encrypt (wrap) data encryption keys. The method of wrapping depends on the [configured cipher](Overview-of-Operation#Key-type-headers).
+The [storage](#storage-key) and [ephemeral](#ephemeral-key) TPM keys are used to wrap (encrypt) data encryption keys (see [_encryptedKey_](#encryptedkey)). Ciphers associated with these keys are configurable using [key type headers](Overview-of-Operation#Key-type-headers), therefore the key wrap method depends on the configured cipher. The following sub sections describes how each supported cipher is used to encrypt data. 
 
-### Key Encryption with AES
-This section describes a TPM based AES128 or AES256 key encryption key used to encrypt a AES256 data encryption key (DEK).
+### Key Wrap with AES
+This section describes how a TPM based AES128 or AES256 key is used to wrap a 256 bit data encryption key.
 The key is encrypted using the following method
-* Using the TPM generate a random 16 byte IV(Initialization Vector)
-* Using the TPM generate a 32 byte nonce 
-* Concatenate the nonce and the 32 byte AES256 DEK (in the specified order)
-* AES-encrypt the concatenated bytes (from the above step) using the following
+* The TPM generate a random 16 byte IV(Initialization Vector)
+* The TPM generate a 32 byte nonce 
+* Append 32 bytes of AES256 data encryption key to the nonce 
+* Encrypt the concatenated bytes (from the above step) using 
   * TPM based AES key (128 bit or 256 bit)
   * CFB block cipher mode of operation 
   * Generated IV
@@ -54,13 +54,40 @@ The key is encrypted using the following method
   * first the encrypted bytes from the previous step 
   * followed by the generated IV
 
-Note that TPMs do now support key wrap operations such as AESWrap therefore to mitigate risks, the above method of using a random nonce and IV is employed. 
+#### Notes about using CFB mode 
+CFB (Cipher Feedback) block cipher mode of operation is used with an AES block cipher to wrap the data encryption key, this mode is not optimal however it is the best option after considering all the ciphers supported by the TPM specification (see [Supported Algorithms](References.md#supported-algorithms)).
+Details about how the problems with using CFB are mitigated under the [Key Wrap Support](#key-wrap-support) section.
+
+### Key Wrap with RSA
+This section describes a TPM based RSA1025 or RSA2048 key encryption key used to wrap a 256 bit data encryption key, RSA is configured to use OAEP scheme padding.
+
+### Key wrap support
+TPMs do not support key wrap operations such as AESWrap or RSAES-OAEP-ENCRYP. Therefore the following precautions are taken 
+
+#### For AES Key encryption keys:
+  * Use a TPM generated random 16 byte IV with special care taken to not reuse  
+  * A 256 bit random nonce is prepended to the 256 bit key prior to encryption
+  
+#### For RSA key encryption keys:
+RSA keys use fixed exponent 65537 with padding scheme OAEP.
+
+#### Integrity checks:
+  It is not possible to do integrity checks on wrapped AES256 keys as the TPMs do not support any form of key warp. Because the wrapped key is a host side key, LetsConfide uses GCM (Galois/Counter Mode) block cipher mode of operation, which performs integrity checks on both cipher-text and key. 
 
 ## Encrypted Data 
 This describes the _encryptedData_ section within the [encrypted YAML file](Overview-of-Operation#encrypted-yaml-file), which is used to secure the sensitive information.  
 The _encryptedData_ section consist of the following sub sections.
-### encryptionKey
-Key bytes encrypted (wrapped) using the [storage key](#storage-key) are [transformed into a YAML array](#Bytes-to-YAML-transformation) and stored under the this (_encryptionKey_) section. This key is used to decrypt the [cipher data](#cipherData) on the host CPU using AES256-GCM.
+### encryptedKey
+Key bytes encrypted (wrapped) using the [storage key](#storage-key) are [transformed into a YAML array](#Bytes-to-YAML-transformation) and stored under the this (_encryptionKey_) section. 
+#### Properties
+This key has the following properties
+* This is a 256 bit host key 
+* Needs to be unwrapped using the [storage key](#storage-key) on the before use
+* Used exclusively to encrypt the [cipher data](#cipherData)
+* The associated cipher is AES256 configured as follows 
+   *  Block cipher mode of operation is GCM (Galois counter mode)
+   *  12 byte random derived from the [seed](#seed)
+   *  GCM associated text derived from the [seed](#seed)
 
 ### seed
 A 512 bit value randomly generated using the TPM. This is used to derive the Initialization Vector (IV) and the associated-text value for the GCM mode of operation used with the [encryption key](#EncryptionKey). The IV and associated-text are derived as follows.
